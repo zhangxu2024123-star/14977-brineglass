@@ -1,0 +1,56 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS HARNESS api.core_file_loads
+PASS HARNESS api.public_methods - missing: 
+PASS HARNESS api.data_loaded - data_ok=true
+PASS HARNESS api.start_run_state - started=true status=playing
+PASS HARNESS api.result_contract_fields - keys=20
+PASS HARNESS api.oracle_balance_table - independent tuning mismatches: 
+PASS HARNESS api.oracle_wave_schedule - 5 waves, 60 regular spawns + 1 Matriarch, chronological
+PASS HARNESS move.cardinal_speed_235 - pos=(757.5006, 390.0)
+PASS HARNESS move.diagonal_normalised - moved=117.501
+PASS HARNESS move.arena_clamp_by_radius - (1201.0, 121.0)
+PASS HARNESS move.aim_normalised - (0.6, 0.8)
+PASS HARNESS fire.first_shot_state - shots=1 ammo=7 fired=1
+PASS HARNESS fire.first_shot_fields - { "pos": (677.0, 390.0), "prev": (662.0, 390.0), "vel": (900.0, 0.0), "life": 1.13333333333333, "damage": 18.0, "dead": false }
+PASS HARNESS fire.magazine_empties_at_8 - fired=8 ammo=0
+PASS HARNESS fire.empty_click_no_shot
+PASS HARNESS reload.gate_and_duration - left=1.150
+PASS HARNESS reload.locks_fire_one_second - left=0.150 fired=8
+PASS HARNESS reload.completes_to_eight - ammo=8 done=1
+PASS HARNESS reload.full_magazine_refused
+PASS HARNESS dash.start_cooldown_160ms - cd=1.150 left=0.160
+PASS HARNESS dash.stored_direction_800_no_fire - (640.0, 510.0001)
+PASS HARNESS dash.repeat_refused_in_cooldown
+PASS HARNESS dash.cooldown_ready_again - ticks=60
+PASS HARNESS dash.i_frames_pass_without_deleting_bolt - hp=100.00 inv=0.073 n=1
+PASS HARNESS dash.bolt_hits_after_iframes_9dmg - guard=2 hp=91.00
+PASS HARNESS shield.raise_drain_suppresses_fire - ward=95.67 ammo=8
+PASS HARNESS shield.release_clears_flag
+PASS HARNESS shield.blocks_frontal_bolt_costs_6_ward - blocks=1 hp=100.0 ward=88.80
+PASS HARNESS shield.rear_bolt_bypasses - blocks=0 hp=90.00
+PASS HARNESS shield.empty_ward_breaks_and_locks - active=false lock=true ward=0.000
+PASS HARNESS shield.regenerates_after_release_delay - ward=21.30
+PASS HARNESS shield.ward_regen_rate_18ps - ward=59.000
+PASS HARNESS waves.queue_and_telegraph - (633.7724, 146.0)
+PASS HARNESS waves.spawn_guard_0_70_active_later - n=1 spawn_t=0.533
+PASS HARNESS ai.drowner_chases_warden - d0=244.1 d1=196.7
+PASS HARNESS ai.tidecaller_spawns_in_first_tide - ticks=249
+PASS HARNESS ai.tidecaller_bolt_300ps_10dmg - { "pos": (1047.979, 422.1945), "prev": (1052.963, 422.5879), "vel": (-299.0703, -23.60033), "radius": 5.0, "damage": 10.0, "kind": "bolt", "life": 4.38333333333333, "dead": false }
+PASS HARNESS combo.tiers_5_kills_each_cap_x5
+PASS HARNESS combo.expires_after_window - combo=0
+PASS HARNESS pulse.below_100_refused - charge=47.0
+PASS HARNESS pulse.area_kill_scores_100_charge_gain_14 - did=true charge=14.0 kills=1 score=100 combo=1 enemies=0
+PASS HARNESS pulse.clears_near_bullets_not_far - left=1
+PASS HARNESS pulse.second_cast_refused_from_14_charge
+PASS HARNESS pilot.full_run_victory_five_tides - status=victory time=112.85 kills=75 guard=6771
+PASS HARNESS pilot.exercises_three_shot_families_both_phases - hsf={ "bolt": 37, "mortar": 108, "boss": 276 } volleys=3/15 phase_events=1
+PASS HARNESS pilot.uses_reload_sunburst_dash_aegis - reload=46 pulse=9 dash=55 blocks=1 shots=230/291
+PASS HARNESS pilot.accuracy_and_combo_coherent - accuracy=0.7904 combo=60 kills=75
+PASS HARNESS pilot.wave_clear_events_reload_done_and_victory - wave_clear=4 victory=1 reload_done=46
+ORACLE_PILOT_RESULT {"accuracy":0.790378006872852,"blocks":1,"damage_taken":0.0,"dashes":55,"hp":100.0,"kills":75,"max_combo":60,"passed":true,"pulses":9,"reloads":46,"score":51540,"time":112.849999999995}
+PASS HARNESS pilot.retry_after_victory_resets_every_run_stat - status=playing hp=100.0 score=0
+PASS HARNESS idle.no_input_run_is_defeated - status=defeat hp=0.0 t=9.63
+PASS HARNESS idle.defeat_has_zero_kills_shots_and_full_damage - { "outcome": "defeat", "passed": false, "seed": 14977, "score": 0, "waves_cleared": 0, "wave_reached": 1, "kills": 0, "accuracy": 0.0, "shots_fired": 0, "shots_hit": 0, "max_combo": 0, "time": 9.63333333333339, "damage_taken": 108.0, "dashe
+PASS HARNESS idle.retry_after_defeat_is_clean_playing - status=playing hp=100.0 score=0
+HARNESS_SUMMARY ok=52 total=52

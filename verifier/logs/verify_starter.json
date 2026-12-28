@@ -1,0 +1,252 @@
+{
+ "verifier": "brineglass-14977-verifier/1",
+ "candidate": "/home/ops/b2_20261228_pm/14977/starter",
+ "godot": "4.8.stable.official.6b1d9928d",
+ "started": "2026-12-28T13:44:06",
+ "generated_at": "2026-12-28T13:44:07",
+ "passed": false,
+ "ok": 32,
+ "total": 37,
+ "groups": {
+  "STATIC": {
+   "ok": 30,
+   "total": 31
+  },
+  "HARNESS": {
+   "ok": 2,
+   "total": 6
+  }
+ },
+ "render_skipped": true,
+ "failed": [
+  "file:scripts/autopilot.gd",
+  "api.public_methods",
+  "api.data_loaded",
+  "api.start_run_state",
+  "api.reference_contract_probe"
+ ],
+ "checks": [
+  {
+   "group": "STATIC",
+   "id": "file:project.godot",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/project.godot"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:main.tscn",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/main.tscn"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:scripts/main.gd",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/scripts/main.gd"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:scripts/brine_core.gd",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/scripts/brine_core.gd"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:scripts/autopilot.gd",
+   "ok": false,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/scripts/autopilot.gd"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:data/tuning.json",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/data/tuning.json"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:data/waves.json",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/data/waves.json"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/shot.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/audio/shot.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/hit.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/audio/hit.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/hurt.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/audio/hurt.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/reload.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/audio/reload.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/dash.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/audio/dash.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/pulse.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/audio/pulse.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/boss_phase.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/audio/boss_phase.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/victory.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/audio/victory.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/defeat.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/starter/audio/defeat.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "project.godot: v5, main scene, 1280x720, GL Compatibility, identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:data/tuning.json",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:data/waves.json",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/boss_phase.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/dash.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/defeat.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/hit.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/hurt.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/pulse.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/reload.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/shot.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/victory.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "wave oracle re-derived: names, counts, order, boss anchor",
+   "ok": true,
+   "detail": "5 named waves, 60 regular spawns + Matriarch, chronological, exact kinds"
+  },
+  {
+   "group": "STATIC",
+   "id": "balance oracle re-derived from independent constants",
+   "ok": true,
+   "detail": "player x31, four enemy tables, scoring/timing exact; regular HP 2264, clip 144; phase 2 faster/larger ring"
+  },
+  {
+   "group": "STATIC",
+   "id": "original audio headers/durations/non-silence",
+   "ok": true,
+   "detail": "9 original WAVs: 32kHz mono PCM16, exact durations, non-silent (shot 0.12s/26868peak, hit 0.09s/26868peak, hurt 0.26s/26868peak ...)"
+  },
+  {
+   "group": "HARNESS",
+   "id": "godot headless exits 0 and writes structured report",
+   "ok": true,
+   "detail": "exit=0 out_exists=True"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.core_file_loads",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.public_methods",
+   "ok": false,
+   "detail": "missing: reset, combo_tier, pop_events"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.data_loaded",
+   "ok": false,
+   "detail": "data_ok=false"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.start_run_state",
+   "ok": false,
+   "detail": "started=false status=not_implemented"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.reference_contract_probe",
+   "ok": false,
+   "detail": "candidate is incomplete: start_run unavailable/false or required API missing; gameplay probes intentionally not trusted"
+  }
+ ]
+}

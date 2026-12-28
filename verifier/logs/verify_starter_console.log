@@ -1,0 +1,64 @@
+BRINEGLASS 14977 verifier | candidate=/home/ops/b2_20261228_pm/14977/starter | godot=/home/ops/tools/godot48/Godot_v4.8-stable_linux.x86_64
+godot version: 4.8.stable.official.6b1d9928d
+PASS [STATIC] file:project.godot - /home/ops/b2_20261228_pm/14977/starter/project.godot
+PASS [STATIC] file:main.tscn - /home/ops/b2_20261228_pm/14977/starter/main.tscn
+PASS [STATIC] file:scripts/main.gd - /home/ops/b2_20261228_pm/14977/starter/scripts/main.gd
+PASS [STATIC] file:scripts/brine_core.gd - /home/ops/b2_20261228_pm/14977/starter/scripts/brine_core.gd
+FAIL [STATIC] file:scripts/autopilot.gd - /home/ops/b2_20261228_pm/14977/starter/scripts/autopilot.gd
+PASS [STATIC] file:data/tuning.json - /home/ops/b2_20261228_pm/14977/starter/data/tuning.json
+PASS [STATIC] file:data/waves.json - /home/ops/b2_20261228_pm/14977/starter/data/waves.json
+PASS [STATIC] file:audio/shot.wav - /home/ops/b2_20261228_pm/14977/starter/audio/shot.wav
+PASS [STATIC] file:audio/hit.wav - /home/ops/b2_20261228_pm/14977/starter/audio/hit.wav
+PASS [STATIC] file:audio/hurt.wav - /home/ops/b2_20261228_pm/14977/starter/audio/hurt.wav
+PASS [STATIC] file:audio/reload.wav - /home/ops/b2_20261228_pm/14977/starter/audio/reload.wav
+PASS [STATIC] file:audio/dash.wav - /home/ops/b2_20261228_pm/14977/starter/audio/dash.wav
+PASS [STATIC] file:audio/pulse.wav - /home/ops/b2_20261228_pm/14977/starter/audio/pulse.wav
+PASS [STATIC] file:audio/boss_phase.wav - /home/ops/b2_20261228_pm/14977/starter/audio/boss_phase.wav
+PASS [STATIC] file:audio/victory.wav - /home/ops/b2_20261228_pm/14977/starter/audio/victory.wav
+PASS [STATIC] file:audio/defeat.wav - /home/ops/b2_20261228_pm/14977/starter/audio/defeat.wav
+PASS [STATIC] project.godot: v5, main scene, 1280x720, GL Compatibility, identity
+PASS [STATIC] sha256:data/tuning.json - canonical authored asset
+PASS [STATIC] sha256:data/waves.json - canonical authored asset
+PASS [STATIC] sha256:audio/boss_phase.wav - canonical authored asset
+PASS [STATIC] sha256:audio/dash.wav - canonical authored asset
+PASS [STATIC] sha256:audio/defeat.wav - canonical authored asset
+PASS [STATIC] sha256:audio/hit.wav - canonical authored asset
+PASS [STATIC] sha256:audio/hurt.wav - canonical authored asset
+PASS [STATIC] sha256:audio/pulse.wav - canonical authored asset
+PASS [STATIC] sha256:audio/reload.wav - canonical authored asset
+PASS [STATIC] sha256:audio/shot.wav - canonical authored asset
+PASS [STATIC] sha256:audio/victory.wav - canonical authored asset
+PASS [STATIC] wave oracle re-derived: names, counts, order, boss anchor - 5 named waves, 60 regular spawns + Matriarch, chronological, exact kinds
+PASS [STATIC] balance oracle re-derived from independent constants - player x31, four enemy tables, scoring/timing exact; regular HP 2264, clip 144; phase 2 faster/larger ring
+PASS [STATIC] original audio headers/durations/non-silence - 9 original WAVs: 32kHz mono PCM16, exact durations, non-silent (shot 0.12s/26868peak, hit 0.09s/26868peak, hurt 0.26s/26868peak ...)
+HARNESS CMD: /home/ops/tools/godot48/Godot_v4.8-stable_linux.x86_64 --headless --path /tmp/brine14977_verify_fyp2ied0/candidate --script /tmp/brine14977_verify_fyp2ied0/candidate/__verify_harness.gd -- --out=/tmp/brine14977_verify_fyp2ied0/harness_out.json
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS HARNESS api.core_file_loads
+FAIL HARNESS api.public_methods - missing: reset, combo_tier, pop_events
+FAIL HARNESS api.data_loaded - data_ok=false
+WARNING: BRINEGLASS starter: brine_core.start_run() is not implemented
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] start_run (res://scripts/brine_core.gd:23)
+         [1] _run_harness (res://__verify_harness.gd:77)
+         [2] _initialize (res://__verify_harness.gd:29)
+FAIL HARNESS api.start_run_state - started=false status=not_implemented
+FAIL HARNESS api.reference_contract_probe - candidate is incomplete: start_run unavailable/false or required API missing; gameplay probes intentionally not trusted
+HARNESS_SUMMARY ok=1 total=5
+
+PASS [HARNESS] godot headless exits 0 and writes structured report - exit=0 out_exists=True
+PASS [HARNESS] api.core_file_loads
+FAIL [HARNESS] api.public_methods - missing: reset, combo_tier, pop_events
+FAIL [HARNESS] api.data_loaded - data_ok=false
+FAIL [HARNESS] api.start_run_state - started=false status=not_implemented
+FAIL [HARNESS] api.reference_contract_probe - candidate is incomplete: start_run unavailable/false or required API missing; gameplay probes intentionally not trusted
+HARNESS SUMMARY: 1/5 checks ok
+RENDER SKIPPED by --skip-render
+
+VERIFY SUMMARY: 32/37 checks passed | groups={"STATIC": {"ok": 30, "total": 31}, "HARNESS": {"ok": 2, "total": 6}} | render_skipped=True | verdict=REJECT
+  FAILED STATIC: file:scripts/autopilot.gd - /home/ops/b2_20261228_pm/14977/starter/scripts/autopilot.gd
+  FAILED HARNESS: api.public_methods - missing: reset, combo_tier, pop_events
+  FAILED HARNESS: api.data_loaded - data_ok=false
+  FAILED HARNESS: api.start_run_state - started=false status=not_implemented
+  FAILED HARNESS: api.reference_contract_probe - candidate is incomplete: start_run unavailable/false or required API missing; gameplay probes intentionally not trusted

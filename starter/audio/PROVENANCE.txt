@@ -1,0 +1,13 @@
+BRINEGLASS order 14977 - synthetic sound provenance
+Generator: tools/build_assets.py (Python stdlib wave/math only)
+Format: 32000 Hz, mono, signed PCM16, original additive/subtractive synthesis
+
+shot.wav  0.120s  7724 bytes
+hit.wav  0.090s  5804 bytes
+hurt.wav  0.260s  16684 bytes
+reload.wav  0.430s  27564 bytes
+dash.wav  0.200s  12844 bytes
+pulse.wav  0.600s  38444 bytes
+boss_phase.wav  0.950s  60844 bytes
+victory.wav  1.350s  86444 bytes
+defeat.wav  1.300s  83244 bytes

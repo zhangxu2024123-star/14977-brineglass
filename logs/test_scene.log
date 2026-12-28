@@ -1,0 +1,76 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+# BRINEGLASS 14977 real-scene / input-path tests
+AUDIO_LOAD name=shot bytes=7724
+AUDIO_LOAD name=hit bytes=5804
+AUDIO_LOAD name=hurt bytes=16684
+AUDIO_LOAD name=reload bytes=27564
+AUDIO_LOAD name=dash bytes=12844
+AUDIO_LOAD name=pulse bytes=38444
+AUDIO_LOAD name=boss_phase bytes=60844
+AUDIO_LOAD name=victory bytes=86444
+AUDIO_LOAD name=defeat bytes=83244
+BRINEGLASS_READY godot=4.8-stable (official) data_ok=true seed=14977
+STATE title
+ok 1 - scene instantiates with title screen and loaded model
+ok 2 - all 9 original WAVs loaded and 12-player SFX pool built
+ok 3 - title state starts with an empty input/result layer
+ok 4 - record loader returns numeric fields (even on a fresh profile)
+STATE playing
+RUN_START seed=14977 from=title
+ok 5 - left click on the amber title plate starts a new run
+PAUSED at=0.02
+ok 6 - ESC while playing opens the hold-breath overlay
+ok 7 - paused _physics_process does not advance the simulation
+ok 8 - ESC again resumes the same run
+AUDIO_PLAY name=shot
+ok 9 - scene bridge fires and spends ammo through the public model
+ok 10 - R key routes to try_reload and starts the reload
+ok 11 - SPACE key triggers a real dash without moving the stick
+ok 12 - E key spends a full Sunburst and resets its charge
+AUDIO_PLAY name=reload
+AUDIO_PLAY name=dash
+AUDIO_PLAY name=pulse
+AUDIO_PLAY name=victory
+RECORD best_score=44790 new_record=false victories=7 defeats=6 path=user://brineglass_record.json
+STATE victory
+RESULT {"accuracy":0.0,"best_score":44790,"boss_phase_reached":0,"damage_taken":0.0,"dashes_used":1,"hostile_shots_fired":{"bolt":0,"boss":0,"mortar":0},"kills":0,"kills_by_kind":{"bombard":0,"drowner":0,"tidecaller":0,"undertow":0},"max_combo":0,"new_record":false,"outcome":"victory","passed":true,"pulses_used":1,"rank":"A","reloads_completed":0,"score":42000,"seed":14977,"shield_blocks":0,"shots_fired":2,"shots_hit":0,"time":0.216666666666667,"wave_reached":1,"waves_cleared":0}
+ok 13 - model victory switches the scene to settlement and saves rank/new-record fields
+ok 14 - settlement persisted the record file on disk
+ok 15 - victory cue was requested once through the SFX pool
+RESTART from=victory
+STATE playing
+RUN_START seed=14977 from=victory
+ok 16 - R on the victory screen restarts a fresh, clean run
+ok 17 - restart cleared particles, trail and decorative shake
+AUDIO_PLAY name=defeat
+RECORD best_score=44790 new_record=false victories=7 defeats=7 path=user://brineglass_record.json
+STATE defeat
+RESULT {"accuracy":0.0,"best_score":44790,"boss_phase_reached":0,"damage_taken":0.0,"dashes_used":0,"hostile_shots_fired":{"bolt":0,"boss":0,"mortar":0},"kills":0,"kills_by_kind":{"bombard":0,"drowner":0,"tidecaller":0,"undertow":0},"max_combo":0,"new_record":false,"outcome":"defeat","passed":false,"pulses_used":0,"rank":"D","reloads_completed":0,"score":0,"seed":14977,"shield_blocks":0,"shots_fired":0,"shots_hit":0,"time":0.0,"wave_reached":1,"waves_cleared":0}
+ok 18 - model defeat switches the scene to the tide-takes-all settlement
+RESTART from=defeat
+STATE playing
+RUN_START seed=14977 from=defeat
+ok 19 - clicking the retry plate on defeat starts another clean run
+RECORD best_score=44790 new_record=false victories=7 defeats=8 path=user://brineglass_record.json
+STATE defeat
+RESULT {"accuracy":0.0,"best_score":44790,"boss_phase_reached":0,"damage_taken":0.0,"dashes_used":0,"hostile_shots_fired":{"bolt":0,"boss":0,"mortar":0},"kills":0,"kills_by_kind":{"bombard":0,"drowner":0,"tidecaller":0,"undertow":0},"max_combo":0,"new_record":false,"outcome":"defeat","passed":false,"pulses_used":0,"rank":"D","reloads_completed":0,"score":0,"seed":14977,"shield_blocks":0,"shots_fired":0,"shots_hit":0,"time":0.0,"wave_reached":1,"waves_cleared":0}
+STATE title
+ok 20 - ESC from settlement returns to title and resets the model
+STATE playing
+RUN_START seed=14977 from=title
+ok 21 - ENTER from title starts a new playing run
+PAUSED at=0.00
+STATE playing
+RUN_START seed=14977 from=playing
+ok 22 - T while paused restarts and closes the pause overlay
+RECORD best_score=44790 new_record=false victories=8 defeats=8 path=user://brineglass_record.json
+STATE victory
+RESULT {"accuracy":0.0,"best_score":44790,"boss_phase_reached":0,"damage_taken":0.0,"dashes_used":0,"hostile_shots_fired":{"bolt":0,"boss":0,"mortar":0},"kills":0,"kills_by_kind":{"bombard":0,"drowner":0,"tidecaller":0,"undertow":0},"max_combo":0,"new_record":false,"outcome":"victory","passed":true,"pulses_used":0,"rank":"A","reloads_completed":0,"score":0,"seed":14977,"shield_blocks":0,"shots_fired":0,"shots_hit":0,"time":0.0,"wave_reached":1,"waves_cleared":0}
+ok 23 - bridge is inert after entering settlement (terminal state stays put)
+ok 24 - _retry_rect lies within the 1280x720 plaque and is click-sized
+ok 25 - _start_rect lies in the title plate and does not cover the viewport
+# pass 25 / # fail 0 / # total 25
+SCENE_RUN PASS
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)

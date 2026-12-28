@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "waves": [
+    {
+      "name": "FIRST SWELL",
+      "tagline": "They remember the light.",
+      "boss": false,
+      "spawns": [
+        {
+          "at": 0.0,
+          "kind": "drowner"
+        },
+        {
+          "at": 0.6,
+          "kind": "drowner"
+        },
+        {
+          "at": 1.2,
+          "kind": "drowner"
+        },
+        {
+          "at": 1.8,
+          "kind": "drowner"
+        },
+        {
+          "at": 1.8,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 2.4,
+          "kind": "drowner"
+        },
+        {
+          "at": 5.0,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 8.2,
+          "kind": "tidecaller"
+        }
+      ]
+    },
+    {
+      "name": "CROSSWATER",
+      "tagline": "The bells answer from below.",
+      "boss": false,
+      "spawns": [
+        {
+          "at": 0.0,
+          "kind": "drowner"
+        },
+        {
+          "at": 0.7,
+          "kind": "drowner"
+        },
+        {
+          "at": 1.4,
+          "kind": "drowner"
+        },
+        {
+          "at": 1.8,
+          "kind": "bombard"
+        },
+        {
+          "at": 2.1,
+          "kind": "drowner"
+        },
+        {
+          "at": 2.8,
+          "kind": "drowner"
+        },
+        {
+          "at": 2.8,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 3.5,
+          "kind": "drowner"
+        },
+        {
+          "at": 5.5,
+          "kind": "bombard"
+        },
+        {
+          "at": 6.5,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 9.0,
+          "kind": "bombard"
+        },
+        {
+          "at": 10.0,
+          "kind": "tidecaller"
+        }
+      ]
+    },
+    {
+      "name": "THE BELLSTORM",
+      "tagline": "Do not let the chorus close.",
+      "boss": false,
+      "spawns": [
+        {
+          "at": 0.0,
+          "kind": "drowner"
+        },
+        {
+          "at": 0.5,
+          "kind": "drowner"
+        },
+        {
+          "at": 1.0,
+          "kind": "drowner"
+        },
+        {
+          "at": 1.5,
+          "kind": "drowner"
+        },
+        {
+          "at": 1.6,
+          "kind": "bombard"
+        },
+        {
+          "at": 2.0,
+          "kind": "drowner"
+        },
+        {
+          "at": 2.4,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 2.5,
+          "kind": "drowner"
+        },
+        {
+          "at": 3.0,
+          "kind": "drowner"
+        },
+        {
+          "at": 3.5,
+          "kind": "drowner"
+        },
+        {
+          "at": 4.3,
+          "kind": "bombard"
+        },
+        {
+          "at": 5.1,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 7.0,
+          "kind": "bombard"
+        },
+        {
+          "at": 7.8,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 7.8,
+          "kind": "drowner"
+        },
+        {
+          "at": 8.5,
+          "kind": "drowner"
+        },
+        {
+          "at": 9.7,
+          "kind": "bombard"
+        },
+        {
+          "at": 10.5,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 13.2,
+          "kind": "tidecaller"
+        }
+      ]
+    },
+    {
+      "name": "REEFBREAK",
+      "tagline": "The reef opens its thousand eyes.",
+      "boss": false,
+      "spawns": [
+        {
+          "at": 0.0,
+          "kind": "drowner"
+        },
+        {
+          "at": 0.45,
+          "kind": "drowner"
+        },
+        {
+          "at": 0.9,
+          "kind": "drowner"
+        },
+        {
+          "at": 1.35,
+          "kind": "drowner"
+        },
+        {
+          "at": 1.5,
+          "kind": "bombard"
+        },
+        {
+          "at": 1.8,
+          "kind": "drowner"
+        },
+        {
+          "at": 2.0,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 2.25,
+          "kind": "drowner"
+        },
+        {
+          "at": 2.7,
+          "kind": "drowner"
+        },
+        {
+          "at": 3.15,
+          "kind": "drowner"
+        },
+        {
+          "at": 3.5,
+          "kind": "bombard"
+        },
+        {
+          "at": 5.0,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 5.5,
+          "kind": "bombard"
+        },
+        {
+          "at": 7.5,
+          "kind": "bombard"
+        },
+        {
+          "at": 8.0,
+          "kind": "drowner"
+        },
+        {
+          "at": 8.0,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 9.0,
+          "kind": "drowner"
+        },
+        {
+          "at": 9.5,
+          "kind": "bombard"
+        },
+        {
+          "at": 10.0,
+          "kind": "drowner"
+        },
+        {
+          "at": 11.0,
+          "kind": "tidecaller"
+        },
+        {
+          "at": 14.0,
+          "kind": "tidecaller"
+        }
+      ]
+    },
+    {
+      "name": "THE UNDERTOW MATRIARCH",
+      "tagline": "Kill the tide at its root.",
+      "boss": true,
+      "spawns": [
+        {
+          "at": 0.6,
+          "kind": "undertow",
+          "anchor": [
+            640,
+            240
+          ]
+        }
+      ]
+    }
+  ]
+}

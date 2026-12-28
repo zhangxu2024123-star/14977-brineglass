@@ -1,0 +1,64 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+# BRINEGLASS 14977 core contract tests
+ok 1 - data files loaded; 5 waves and 4 enemy types
+ok 2 - fresh model is in ready state with full lantern
+ok 3 - start_run enters wave 1, intermission 1.5 s, 8 queued spawns
+ok 4 - same seed reproduces spawn positions and state
+ok 5 - different seed changes the authored spawn RNG stream
+ok 6 - result contract exposes outcome, score, accuracy and telemetry
+ok 7 - cardinal movement travels 235 px/s (30 ticks = 117.5 px)
+ok 8 - diagonal input is normalised to the same move speed
+ok 9 - player is clamped inside the court by its radius
+ok 10 - aim vector is normalised without moving
+ok 11 - first shot spends one lamp charge and creates one tracer
+ok 12 - shot fields match tuning after one tick: 18 dmg, 900 px/s, muzzle 662 -> 677
+ok 13 - shot sets the 0.15 s fire interval
+ok 14 - held fire empties exactly the 8-round magazine by 1.67 s
+ok 15 - an empty lantern cannot fire until reloaded
+ok 16 - try_reload is accepted only when the magazine is not full
+ok 17 - reload locks fire for its first second
+ok 18 - reload completes at 1.15 s and refills all 8 charges
+ok 19 - two quick shots leave 6 rounds before a tactical reload
+ok 20 - mid-magazine reload starts
+ok 21 - mid-magazine reload takes 1.15 s and tops up to 8
+ok 22 - reload refused with a full magazine
+ok 23 - try_dash starts a 0.16 s dash with 1.15 s cooldown
+ok 24 - dash ignores the stick direction and fire, moving 800 px/s
+ok 25 - a second dash is refused during cooldown
+ok 26 - dash cooldown recovers in about 69 ticks
+ok 27 - dash is available again after cooldown
+ok 28 - dash i-frames let a bolt pass through rather than deleting it
+ok 29 - after i-frames end the waiting bolt lands for 9 damage
+ok 30 - Aegis raises, drains ward and suppresses fire
+ok 31 - releasing Aegis clears shield_active
+ok 32 - Aegis catches a frontal bolt within reach, costs 6 ward, no hull damage
+ok 33 - Aegis is directional: a rear bolt bypasses the shield
+ok 34 - empty ward breaks and locks Aegis until Shift is released
+ok 35 - Aegis ward regenerates after release and the 0.75 s delay
+ok 36 - ward regenerates at 18/s outside shield
+ok 37 - first wave telegraph is scheduled after a 1.5 s intermission
+ok 38 - first drowner exists but is still in its 0.70 s spawn guard
+ok 39 - drowner AI chases the warden
+ok 40 - wave 1 eventually fields a live tidecaller
+ok 41 - tidecaller fires an aimed bolt: 300 px/s, 10 dmg, radius 5
+ok 42 - combo tiers rise every 5 kills, capped at x5
+ok 43 - combo expires after the 4.5 s window with a timeout event
+ok 44 - Sunburst is refused below 100 charge
+ok 45 - Sunburst at 100 consumes charge, kills in 245 radius and awards 100 x1
+ok 46 - Sunburst deletes hostile bolts inside radius but keeps those outside
+ok 47 - Sunburst cannot be double-cast on the 14 charge gained from a kill
+ok 48 - snapshot reflects live state after the synthetic pulse fixture
+ok 49 - built-in deterministic pilot clears all five tides (automatic, not human)
+ok 50 - victory exercises all three hostile shot families and both boss phases
+ok 51 - victory uses reload, Sunburst, attacks and Aegis blocks
+ok 52 - victory accuracy is hits/shots and combo remains coherent
+ok 53 - full victory crossed four ordinary wave clears and one boss phase event
+# pilot summary {"accuracy":0.790378006872852,"blocks":1,"damage_taken":0.0,"dashes":55,"hp":100.0,"kills":75,"max_combo":60,"pulses":9,"reloads":46,"score":51540,"time":112.849999999995}
+ok 54 - start_run retries from victory with every per-run stat reset
+ok 55 - standing still without firing is defeated by the tide
+ok 56 - idle defeat has zero kills, zero shots, zero accuracy and full damage tally
+ok 57 - start_run retries from defeat with a clean playing state
+ok 58 - idle run leaves dash / pulse / reload telemetry at zero
+# pass 58 / # fail 0 / # total 58
+FULL_RUN PASS

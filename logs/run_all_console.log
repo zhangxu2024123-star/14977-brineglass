@@ -1,0 +1,190 @@
+== Godot ==
+4.8.stable.official.6b1d9928d
+== headless core tests ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+# BRINEGLASS 14977 core contract tests
+ok 1 - data files loaded; 5 waves and 4 enemy types
+ok 2 - fresh model is in ready state with full lantern
+ok 3 - start_run enters wave 1, intermission 1.5 s, 8 queued spawns
+ok 4 - same seed reproduces spawn positions and state
+ok 5 - different seed changes the authored spawn RNG stream
+ok 6 - result contract exposes outcome, score, accuracy and telemetry
+ok 7 - cardinal movement travels 235 px/s (30 ticks = 117.5 px)
+ok 8 - diagonal input is normalised to the same move speed
+ok 9 - player is clamped inside the court by its radius
+ok 10 - aim vector is normalised without moving
+ok 11 - first shot spends one lamp charge and creates one tracer
+ok 12 - shot fields match tuning after one tick: 18 dmg, 900 px/s, muzzle 662 -> 677
+ok 13 - shot sets the 0.15 s fire interval
+ok 14 - held fire empties exactly the 8-round magazine by 1.67 s
+ok 15 - an empty lantern cannot fire until reloaded
+ok 16 - try_reload is accepted only when the magazine is not full
+ok 17 - reload locks fire for its first second
+ok 18 - reload completes at 1.15 s and refills all 8 charges
+ok 19 - two quick shots leave 6 rounds before a tactical reload
+ok 20 - mid-magazine reload starts
+ok 21 - mid-magazine reload takes 1.15 s and tops up to 8
+ok 22 - reload refused with a full magazine
+ok 23 - try_dash starts a 0.16 s dash with 1.15 s cooldown
+ok 24 - dash ignores the stick direction and fire, moving 800 px/s
+ok 25 - a second dash is refused during cooldown
+ok 26 - dash cooldown recovers in about 69 ticks
+ok 27 - dash is available again after cooldown
+ok 28 - dash i-frames let a bolt pass through rather than deleting it
+ok 29 - after i-frames end the waiting bolt lands for 9 damage
+ok 30 - Aegis raises, drains ward and suppresses fire
+ok 31 - releasing Aegis clears shield_active
+ok 32 - Aegis catches a frontal bolt within reach, costs 6 ward, no hull damage
+ok 33 - Aegis is directional: a rear bolt bypasses the shield
+ok 34 - empty ward breaks and locks Aegis until Shift is released
+ok 35 - Aegis ward regenerates after release and the 0.75 s delay
+ok 36 - ward regenerates at 18/s outside shield
+ok 37 - first wave telegraph is scheduled after a 1.5 s intermission
+ok 38 - first drowner exists but is still in its 0.70 s spawn guard
+ok 39 - drowner AI chases the warden
+ok 40 - wave 1 eventually fields a live tidecaller
+ok 41 - tidecaller fires an aimed bolt: 300 px/s, 10 dmg, radius 5
+ok 42 - combo tiers rise every 5 kills, capped at x5
+ok 43 - combo expires after the 4.5 s window with a timeout event
+ok 44 - Sunburst is refused below 100 charge
+ok 45 - Sunburst at 100 consumes charge, kills in 245 radius and awards 100 x1
+ok 46 - Sunburst deletes hostile bolts inside radius but keeps those outside
+ok 47 - Sunburst cannot be double-cast on the 14 charge gained from a kill
+ok 48 - snapshot reflects live state after the synthetic pulse fixture
+ok 49 - built-in deterministic pilot clears all five tides (automatic, not human)
+ok 50 - victory exercises all three hostile shot families and both boss phases
+ok 51 - victory uses reload, Sunburst, attacks and Aegis blocks
+ok 52 - victory accuracy is hits/shots and combo remains coherent
+ok 53 - full victory crossed four ordinary wave clears and one boss phase event
+# pilot summary {"accuracy":0.790378006872852,"blocks":1,"damage_taken":0.0,"dashes":55,"hp":100.0,"kills":75,"max_combo":60,"pulses":9,"reloads":46,"score":51540,"time":112.849999999995}
+ok 54 - start_run retries from victory with every per-run stat reset
+ok 55 - standing still without firing is defeated by the tide
+ok 56 - idle defeat has zero kills, zero shots, zero accuracy and full damage tally
+ok 57 - start_run retries from defeat with a clean playing state
+ok 58 - idle run leaves dash / pulse / reload telemetry at zero
+# pass 58 / # fail 0 / # total 58
+FULL_RUN PASS
+core_exit=0
+== headless real-scene input tests ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+# BRINEGLASS 14977 real-scene / input-path tests
+AUDIO_LOAD name=shot bytes=7724
+AUDIO_LOAD name=hit bytes=5804
+AUDIO_LOAD name=hurt bytes=16684
+AUDIO_LOAD name=reload bytes=27564
+AUDIO_LOAD name=dash bytes=12844
+AUDIO_LOAD name=pulse bytes=38444
+AUDIO_LOAD name=boss_phase bytes=60844
+AUDIO_LOAD name=victory bytes=86444
+AUDIO_LOAD name=defeat bytes=83244
+BRINEGLASS_READY godot=4.8-stable (official) data_ok=true seed=14977
+STATE title
+ok 1 - scene instantiates with title screen and loaded model
+ok 2 - all 9 original WAVs loaded and 12-player SFX pool built
+ok 3 - title state starts with an empty input/result layer
+ok 4 - record loader returns numeric fields (even on a fresh profile)
+STATE playing
+RUN_START seed=14977 from=title
+ok 5 - left click on the amber title plate starts a new run
+PAUSED at=0.02
+ok 6 - ESC while playing opens the hold-breath overlay
+ok 7 - paused _physics_process does not advance the simulation
+ok 8 - ESC again resumes the same run
+AUDIO_PLAY name=shot
+ok 9 - scene bridge fires and spends ammo through the public model
+ok 10 - R key routes to try_reload and starts the reload
+ok 11 - SPACE key triggers a real dash without moving the stick
+ok 12 - E key spends a full Sunburst and resets its charge
+AUDIO_PLAY name=reload
+AUDIO_PLAY name=dash
+AUDIO_PLAY name=pulse
+AUDIO_PLAY name=victory
+RECORD best_score=44790 new_record=false victories=7 defeats=6 path=user://brineglass_record.json
+STATE victory
+RESULT {"accuracy":0.0,"best_score":44790,"boss_phase_reached":0,"damage_taken":0.0,"dashes_used":1,"hostile_shots_fired":{"bolt":0,"boss":0,"mortar":0},"kills":0,"kills_by_kind":{"bombard":0,"drowner":0,"tidecaller":0,"undertow":0},"max_combo":0,"new_record":false,"outcome":"victory","passed":true,"pulses_used":1,"rank":"A","reloads_completed":0,"score":42000,"seed":14977,"shield_blocks":0,"shots_fired":2,"shots_hit":0,"time":0.216666666666667,"wave_reached":1,"waves_cleared":0}
+ok 13 - model victory switches the scene to settlement and saves rank/new-record fields
+ok 14 - settlement persisted the record file on disk
+ok 15 - victory cue was requested once through the SFX pool
+RESTART from=victory
+STATE playing
+RUN_START seed=14977 from=victory
+ok 16 - R on the victory screen restarts a fresh, clean run
+ok 17 - restart cleared particles, trail and decorative shake
+AUDIO_PLAY name=defeat
+RECORD best_score=44790 new_record=false victories=7 defeats=7 path=user://brineglass_record.json
+STATE defeat
+RESULT {"accuracy":0.0,"best_score":44790,"boss_phase_reached":0,"damage_taken":0.0,"dashes_used":0,"hostile_shots_fired":{"bolt":0,"boss":0,"mortar":0},"kills":0,"kills_by_kind":{"bombard":0,"drowner":0,"tidecaller":0,"undertow":0},"max_combo":0,"new_record":false,"outcome":"defeat","passed":false,"pulses_used":0,"rank":"D","reloads_completed":0,"score":0,"seed":14977,"shield_blocks":0,"shots_fired":0,"shots_hit":0,"time":0.0,"wave_reached":1,"waves_cleared":0}
+ok 18 - model defeat switches the scene to the tide-takes-all settlement
+RESTART from=defeat
+STATE playing
+RUN_START seed=14977 from=defeat
+ok 19 - clicking the retry plate on defeat starts another clean run
+RECORD best_score=44790 new_record=false victories=7 defeats=8 path=user://brineglass_record.json
+STATE defeat
+RESULT {"accuracy":0.0,"best_score":44790,"boss_phase_reached":0,"damage_taken":0.0,"dashes_used":0,"hostile_shots_fired":{"bolt":0,"boss":0,"mortar":0},"kills":0,"kills_by_kind":{"bombard":0,"drowner":0,"tidecaller":0,"undertow":0},"max_combo":0,"new_record":false,"outcome":"defeat","passed":false,"pulses_used":0,"rank":"D","reloads_completed":0,"score":0,"seed":14977,"shield_blocks":0,"shots_fired":0,"shots_hit":0,"time":0.0,"wave_reached":1,"waves_cleared":0}
+STATE title
+ok 20 - ESC from settlement returns to title and resets the model
+STATE playing
+RUN_START seed=14977 from=title
+ok 21 - ENTER from title starts a new playing run
+PAUSED at=0.00
+STATE playing
+RUN_START seed=14977 from=playing
+ok 22 - T while paused restarts and closes the pause overlay
+RECORD best_score=44790 new_record=false victories=8 defeats=8 path=user://brineglass_record.json
+STATE victory
+RESULT {"accuracy":0.0,"best_score":44790,"boss_phase_reached":0,"damage_taken":0.0,"dashes_used":0,"hostile_shots_fired":{"bolt":0,"boss":0,"mortar":0},"kills":0,"kills_by_kind":{"bombard":0,"drowner":0,"tidecaller":0,"undertow":0},"max_combo":0,"new_record":false,"outcome":"victory","passed":true,"pulses_used":0,"rank":"A","reloads_completed":0,"score":0,"seed":14977,"shield_blocks":0,"shots_fired":0,"shots_hit":0,"time":0.0,"wave_reached":1,"waves_cleared":0}
+ok 23 - bridge is inert after entering settlement (terminal state stays put)
+ok 24 - _retry_rect lies within the 1280x720 plaque and is click-sized
+ok 25 - _start_rect lies in the title plate and does not cover the viewport
+# pass 25 / # fail 0 / # total 25
+SCENE_RUN PASS
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+scene_exit=0
+== starter headless smoke (expected: boots, no game) ==
+starter_smoke_exit=0
+== real renderer evidence: Xvfb + llvmpipe, real viewport capture ==
+capture_exit=0
+STATE title
+CAPTURE 01_title.png 1280x720 err=0 bytes=123192 state=title wave=0 time=0.000 hp=100.0 shots=0 blocks=0 dashes=0 pulses=0
+STATE playing
+RUN_START seed=14977 from=title
+CAPTURE_STAGE first_swell ok=true time=4.52
+CAPTURE 02_first_swell.png 1280x720 err=0 bytes=137640 state=playing wave=1 time=4.517 hp=100.0 shots=7 blocks=0 dashes=0 pulses=0
+CAPTURE_STAGE reload ok=true time=5.32 left=0.72
+CAPTURE 03_reload.png 1280x720 err=0 bytes=134705 state=playing wave=1 time=5.317 hp=100.0 shots=10 blocks=0 dashes=0 pulses=0
+CAPTURE_STAGE aegis_approach ok=true time=5.52 hostile=1
+CAPTURE_STAGE aegis ok=true blocks=1 ward=64.1 active=true
+CAPTURE 04_aegis.png 1280x720 err=0 bytes=144358 state=playing wave=1 time=6.667 hp=100.0 shots=10 blocks=1 dashes=0 pulses=0
+CAPTURE_STAGE dash ok=true dashes=1 dash_left=0.110 time=6.72
+CAPTURE 05_tidal_dash.png 1280x720 err=0 bytes=144725 state=playing wave=1 time=6.717 hp=100.0 shots=10 blocks=1 dashes=1 pulses=0
+CAPTURE_STAGE pulse ok=true pulses=1 time=15.90 wave=2
+CAPTURE 06_sunburst.png 1280x720 err=0 bytes=158227 state=playing wave=2 time=15.900 hp=100.0 shots=29 blocks=1 dashes=1 pulses=1
+CAPTURE_STAGE boss_one ok=true time=81.05 wave=5
+CAPTURE 07_boss_phase_one.png 1280x720 err=0 bytes=153522 state=playing wave=5 time=81.050 hp=100.0 shots=203 blocks=1 dashes=35 pulses=7
+CAPTURE_STAGE boss_two ok=true time=89.67 phase_banner=0.00
+CAPTURE 08_boss_phase_two.png 1280x720 err=0 bytes=163431 state=playing wave=5 time=89.667 hp=100.0 shots=229 blocks=1 dashes=37 pulses=7
+STATE victory
+RESULT {"accuracy":0.781144781144781,"best_score":51540,"boss_phase_reached":2,"damage_taken":0.0,"dashes_used":55,"hostile_shots_fired":{"bolt":44,"boss":276,"mortar":102},"kills":75,"kills_by_kind":{"bombard":12,"drowner":42,"tidecaller":20,"undertow":1},"max_combo":60,"new_record":true,"outcome":"victory","passed":true,"pulses_used":9,"rank":"S","reloads_completed":45,"score":51540,"seed":14977,"shield_blocks":1,"shots_fired":297,"shots_hit":232,"time":112.916666666662,"wave_reached":5,"waves_cleared":5}
+CAPTURE_STAGE victory ok=true time=112.92 status=victory
+CAPTURE 09_victory.png 1280x720 err=0 bytes=129809 state=victory wave=5 time=112.917 hp=100.0 shots=297 blocks=1 dashes=55 pulses=9
+RESTART from=victory
+STATE playing
+RUN_START seed=14977 from=victory
+CAPTURE_STAGE retry_after_victory ok=true time=2.82
+CAPTURE 10_restart_after_victory.png 1280x720 err=0 bytes=138886 state=playing wave=1 time=2.817 hp=100.0 shots=4 blocks=0 dashes=0 pulses=0
+STATE defeat
+RESULT {"accuracy":1.0,"best_score":51540,"boss_phase_reached":0,"damage_taken":101.0,"dashes_used":0,"hostile_shots_fired":{"bolt":6,"boss":0,"mortar":0},"kills":2,"kills_by_kind":{"bombard":0,"drowner":2,"tidecaller":0,"undertow":0},"max_combo":2,"new_record":false,"outcome":"defeat","passed":false,"pulses_used":0,"rank":"D","reloads_completed":0,"score":200,"seed":14977,"shield_blocks":0,"shots_fired":4,"shots_hit":4,"time":11.1000000000001,"wave_reached":1,"waves_cleared":0}
+CAPTURE_STAGE idle_defeat status=defeat time=11.10 hp=0.0
+CAPTURE 11_failure.png 1280x720 err=0 bytes=114498 state=defeat wave=1 time=11.100 hp=0.0 shots=4 blocks=0 dashes=0 pulses=0
+RESTART from=defeat
+STATE playing
+RUN_START seed=14977 from=defeat
+CAPTURE_STAGE retry_after_failure ok=true time=2.82
+CAPTURE 12_restart_after_failure.png 1280x720 err=0 bytes=138834 state=playing wave=1 time=2.817 hp=100.0 shots=4 blocks=0 dashes=0 pulses=0
+CAPTURE_DONE shots=12
+png_count=12
+ALL_SUITE_DONE

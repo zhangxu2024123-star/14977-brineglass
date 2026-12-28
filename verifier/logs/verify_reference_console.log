@@ -1,0 +1,242 @@
+BRINEGLASS 14977 verifier | candidate=/home/ops/b2_20261228_pm/14977/reference | godot=/home/ops/tools/godot48/Godot_v4.8-stable_linux.x86_64
+godot version: 4.8.stable.official.6b1d9928d
+PASS [STATIC] file:project.godot - /home/ops/b2_20261228_pm/14977/reference/project.godot
+PASS [STATIC] file:main.tscn - /home/ops/b2_20261228_pm/14977/reference/main.tscn
+PASS [STATIC] file:scripts/main.gd - /home/ops/b2_20261228_pm/14977/reference/scripts/main.gd
+PASS [STATIC] file:scripts/brine_core.gd - /home/ops/b2_20261228_pm/14977/reference/scripts/brine_core.gd
+PASS [STATIC] file:scripts/autopilot.gd - /home/ops/b2_20261228_pm/14977/reference/scripts/autopilot.gd
+PASS [STATIC] file:data/tuning.json - /home/ops/b2_20261228_pm/14977/reference/data/tuning.json
+PASS [STATIC] file:data/waves.json - /home/ops/b2_20261228_pm/14977/reference/data/waves.json
+PASS [STATIC] file:audio/shot.wav - /home/ops/b2_20261228_pm/14977/reference/audio/shot.wav
+PASS [STATIC] file:audio/hit.wav - /home/ops/b2_20261228_pm/14977/reference/audio/hit.wav
+PASS [STATIC] file:audio/hurt.wav - /home/ops/b2_20261228_pm/14977/reference/audio/hurt.wav
+PASS [STATIC] file:audio/reload.wav - /home/ops/b2_20261228_pm/14977/reference/audio/reload.wav
+PASS [STATIC] file:audio/dash.wav - /home/ops/b2_20261228_pm/14977/reference/audio/dash.wav
+PASS [STATIC] file:audio/pulse.wav - /home/ops/b2_20261228_pm/14977/reference/audio/pulse.wav
+PASS [STATIC] file:audio/boss_phase.wav - /home/ops/b2_20261228_pm/14977/reference/audio/boss_phase.wav
+PASS [STATIC] file:audio/victory.wav - /home/ops/b2_20261228_pm/14977/reference/audio/victory.wav
+PASS [STATIC] file:audio/defeat.wav - /home/ops/b2_20261228_pm/14977/reference/audio/defeat.wav
+PASS [STATIC] project.godot: v5, main scene, 1280x720, GL Compatibility, identity
+PASS [STATIC] sha256:data/tuning.json - canonical authored asset
+PASS [STATIC] sha256:data/waves.json - canonical authored asset
+PASS [STATIC] sha256:audio/boss_phase.wav - canonical authored asset
+PASS [STATIC] sha256:audio/dash.wav - canonical authored asset
+PASS [STATIC] sha256:audio/defeat.wav - canonical authored asset
+PASS [STATIC] sha256:audio/hit.wav - canonical authored asset
+PASS [STATIC] sha256:audio/hurt.wav - canonical authored asset
+PASS [STATIC] sha256:audio/pulse.wav - canonical authored asset
+PASS [STATIC] sha256:audio/reload.wav - canonical authored asset
+PASS [STATIC] sha256:audio/shot.wav - canonical authored asset
+PASS [STATIC] sha256:audio/victory.wav - canonical authored asset
+PASS [STATIC] wave oracle re-derived: names, counts, order, boss anchor - 5 named waves, 60 regular spawns + Matriarch, chronological, exact kinds
+PASS [STATIC] balance oracle re-derived from independent constants - player x31, four enemy tables, scoring/timing exact; regular HP 2264, clip 144; phase 2 faster/larger ring
+PASS [STATIC] original audio headers/durations/non-silence - 9 original WAVs: 32kHz mono PCM16, exact durations, non-silent (shot 0.12s/26868peak, hit 0.09s/26868peak, hurt 0.26s/26868peak ...)
+PASS [STATIC] shipped evidence renders: twelve 1280x720 PNGs - 12 PNGs; bad=[]
+HARNESS CMD: /home/ops/tools/godot48/Godot_v4.8-stable_linux.x86_64 --headless --path /tmp/brine14977_verify_1m0ifxhb/candidate --script /tmp/brine14977_verify_1m0ifxhb/candidate/__verify_harness.gd -- --out=/tmp/brine14977_verify_1m0ifxhb/harness_out.json
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS HARNESS api.core_file_loads
+PASS HARNESS api.public_methods - missing: 
+PASS HARNESS api.data_loaded - data_ok=true
+PASS HARNESS api.start_run_state - started=true status=playing
+PASS HARNESS api.result_contract_fields - keys=20
+PASS HARNESS api.oracle_balance_table - independent tuning mismatches: 
+PASS HARNESS api.oracle_wave_schedule - 5 waves, 60 regular spawns + 1 Matriarch, chronological
+PASS HARNESS move.cardinal_speed_235 - pos=(757.5006, 390.0)
+PASS HARNESS move.diagonal_normalised - moved=117.501
+PASS HARNESS move.arena_clamp_by_radius - (1201.0, 121.0)
+PASS HARNESS move.aim_normalised - (0.6, 0.8)
+PASS HARNESS fire.first_shot_state - shots=1 ammo=7 fired=1
+PASS HARNESS fire.first_shot_fields - { "pos": (677.0, 390.0), "prev": (662.0, 390.0), "vel": (900.0, 0.0), "life": 1.13333333333333, "damage": 18.0, "dead": false }
+PASS HARNESS fire.magazine_empties_at_8 - fired=8 ammo=0
+PASS HARNESS fire.empty_click_no_shot
+PASS HARNESS reload.gate_and_duration - left=1.150
+PASS HARNESS reload.locks_fire_one_second - left=0.150 fired=8
+PASS HARNESS reload.completes_to_eight - ammo=8 done=1
+PASS HARNESS reload.full_magazine_refused
+PASS HARNESS dash.start_cooldown_160ms - cd=1.150 left=0.160
+PASS HARNESS dash.stored_direction_800_no_fire - (640.0, 510.0001)
+PASS HARNESS dash.repeat_refused_in_cooldown
+PASS HARNESS dash.cooldown_ready_again - ticks=60
+PASS HARNESS dash.i_frames_pass_without_deleting_bolt - hp=100.00 inv=0.073 n=1
+PASS HARNESS dash.bolt_hits_after_iframes_9dmg - guard=2 hp=91.00
+PASS HARNESS shield.raise_drain_suppresses_fire - ward=95.67 ammo=8
+PASS HARNESS shield.release_clears_flag
+PASS HARNESS shield.blocks_frontal_bolt_costs_6_ward - blocks=1 hp=100.0 ward=88.80
+PASS HARNESS shield.rear_bolt_bypasses - blocks=0 hp=90.00
+PASS HARNESS shield.empty_ward_breaks_and_locks - active=false lock=true ward=0.000
+PASS HARNESS shield.regenerates_after_release_delay - ward=21.30
+PASS HARNESS shield.ward_regen_rate_18ps - ward=59.000
+PASS HARNESS waves.queue_and_telegraph - (633.7724, 146.0)
+PASS HARNESS waves.spawn_guard_0_70_active_later - n=1 spawn_t=0.533
+PASS HARNESS ai.drowner_chases_warden - d0=244.1 d1=196.7
+PASS HARNESS ai.tidecaller_spawns_in_first_tide - ticks=249
+PASS HARNESS ai.tidecaller_bolt_300ps_10dmg - { "pos": (1047.979, 422.1945), "prev": (1052.963, 422.5879), "vel": (-299.0703, -23.60033), "radius": 5.0, "damage": 10.0, "kind": "bolt", "life": 4.38333333333333, "dead": false }
+PASS HARNESS combo.tiers_5_kills_each_cap_x5
+PASS HARNESS combo.expires_after_window - combo=0
+PASS HARNESS pulse.below_100_refused - charge=47.0
+PASS HARNESS pulse.area_kill_scores_100_charge_gain_14 - did=true charge=14.0 kills=1 score=100 combo=1 enemies=0
+PASS HARNESS pulse.clears_near_bullets_not_far - left=1
+PASS HARNESS pulse.second_cast_refused_from_14_charge
+PASS HARNESS pilot.full_run_victory_five_tides - status=victory time=112.85 kills=75 guard=6771
+PASS HARNESS pilot.exercises_three_shot_families_both_phases - hsf={ "bolt": 37, "mortar": 108, "boss": 276 } volleys=3/15 phase_events=1
+PASS HARNESS pilot.uses_reload_sunburst_dash_aegis - reload=46 pulse=9 dash=55 blocks=1 shots=230/291
+PASS HARNESS pilot.accuracy_and_combo_coherent - accuracy=0.7904 combo=60 kills=75
+PASS HARNESS pilot.wave_clear_events_reload_done_and_victory - wave_clear=4 victory=1 reload_done=46
+ORACLE_PILOT_RESULT {"accuracy":0.790378006872852,"blocks":1,"damage_taken":0.0,"dashes":55,"hp":100.0,"kills":75,"max_combo":60,"passed":true,"pulses":9,"reloads":46,"score":51540,"time":112.849999999995}
+PASS HARNESS pilot.retry_after_victory_resets_every_run_stat - status=playing hp=100.0 score=0
+PASS HARNESS idle.no_input_run_is_defeated - status=defeat hp=0.0 t=9.63
+PASS HARNESS idle.defeat_has_zero_kills_shots_and_full_damage - { "outcome": "defeat", "passed": false, "seed": 14977, "score": 0, "waves_cleared": 0, "wave_reached": 1, "kills": 0, "accuracy": 0.0, "shots_fired": 0, "shots_hit": 0, "max_combo": 0, "time": 9.63333333333339, "damage_taken": 108.0, "dashe
+PASS HARNESS idle.retry_after_defeat_is_clean_playing - status=playing hp=100.0 score=0
+HARNESS_SUMMARY ok=52 total=52
+
+PASS [HARNESS] godot headless exits 0 and writes structured report - exit=0 out_exists=True
+PASS [HARNESS] api.core_file_loads
+PASS [HARNESS] api.public_methods - missing: 
+PASS [HARNESS] api.data_loaded - data_ok=true
+PASS [HARNESS] api.start_run_state - started=true status=playing
+PASS [HARNESS] api.result_contract_fields - keys=20
+PASS [HARNESS] api.oracle_balance_table - independent tuning mismatches: 
+PASS [HARNESS] api.oracle_wave_schedule - 5 waves, 60 regular spawns + 1 Matriarch, chronological
+PASS [HARNESS] move.cardinal_speed_235 - pos=(757.5006, 390.0)
+PASS [HARNESS] move.diagonal_normalised - moved=117.501
+PASS [HARNESS] move.arena_clamp_by_radius - (1201.0, 121.0)
+PASS [HARNESS] move.aim_normalised - (0.6, 0.8)
+PASS [HARNESS] fire.first_shot_state - shots=1 ammo=7 fired=1
+PASS [HARNESS] fire.first_shot_fields - { "pos": (677.0, 390.0), "prev": (662.0, 390.0), "vel": (900.0, 0.0), "life": 1.13333333333333, "damage": 18.0, "dead": false }
+PASS [HARNESS] fire.magazine_empties_at_8 - fired=8 ammo=0
+PASS [HARNESS] fire.empty_click_no_shot
+PASS [HARNESS] reload.gate_and_duration - left=1.150
+PASS [HARNESS] reload.locks_fire_one_second - left=0.150 fired=8
+PASS [HARNESS] reload.completes_to_eight - ammo=8 done=1
+PASS [HARNESS] reload.full_magazine_refused
+PASS [HARNESS] dash.start_cooldown_160ms - cd=1.150 left=0.160
+PASS [HARNESS] dash.stored_direction_800_no_fire - (640.0, 510.0001)
+PASS [HARNESS] dash.repeat_refused_in_cooldown
+PASS [HARNESS] dash.cooldown_ready_again - ticks=60
+PASS [HARNESS] dash.i_frames_pass_without_deleting_bolt - hp=100.00 inv=0.073 n=1
+PASS [HARNESS] dash.bolt_hits_after_iframes_9dmg - guard=2 hp=91.00
+PASS [HARNESS] shield.raise_drain_suppresses_fire - ward=95.67 ammo=8
+PASS [HARNESS] shield.release_clears_flag
+PASS [HARNESS] shield.blocks_frontal_bolt_costs_6_ward - blocks=1 hp=100.0 ward=88.80
+PASS [HARNESS] shield.rear_bolt_bypasses - blocks=0 hp=90.00
+PASS [HARNESS] shield.empty_ward_breaks_and_locks - active=false lock=true ward=0.000
+PASS [HARNESS] shield.regenerates_after_release_delay - ward=21.30
+PASS [HARNESS] shield.ward_regen_rate_18ps - ward=59.000
+PASS [HARNESS] waves.queue_and_telegraph - (633.7724, 146.0)
+PASS [HARNESS] waves.spawn_guard_0_70_active_later - n=1 spawn_t=0.533
+PASS [HARNESS] ai.drowner_chases_warden - d0=244.1 d1=196.7
+PASS [HARNESS] ai.tidecaller_spawns_in_first_tide - ticks=249
+PASS [HARNESS] ai.tidecaller_bolt_300ps_10dmg - { "pos": (1047.979, 422.1945), "prev": (1052.963, 422.5879), "vel": (-299.0703, -23.60033), "radius": 5.0, "damage": 10.0, "kind": "bolt", "life": 4.38333333333333, "dead": false }
+PASS [HARNESS] combo.tiers_5_kills_each_cap_x5
+PASS [HARNESS] combo.expires_after_window - combo=0
+PASS [HARNESS] pulse.below_100_refused - charge=47.0
+PASS [HARNESS] pulse.area_kill_scores_100_charge_gain_14 - did=true charge=14.0 kills=1 score=100 combo=1 enemies=0
+PASS [HARNESS] pulse.clears_near_bullets_not_far - left=1
+PASS [HARNESS] pulse.second_cast_refused_from_14_charge
+PASS [HARNESS] pilot.full_run_victory_five_tides - status=victory time=112.85 kills=75 guard=6771
+PASS [HARNESS] pilot.exercises_three_shot_families_both_phases - hsf={ "bolt": 37, "mortar": 108, "boss": 276 } volleys=3/15 phase_events=1
+PASS [HARNESS] pilot.uses_reload_sunburst_dash_aegis - reload=46 pulse=9 dash=55 blocks=1 shots=230/291
+PASS [HARNESS] pilot.accuracy_and_combo_coherent - accuracy=0.7904 combo=60 kills=75
+PASS [HARNESS] pilot.wave_clear_events_reload_done_and_victory - wave_clear=4 victory=1 reload_done=46
+PASS [HARNESS] pilot.retry_after_victory_resets_every_run_stat - status=playing hp=100.0 score=0
+PASS [HARNESS] idle.no_input_run_is_defeated - status=defeat hp=0.0 t=9.63
+PASS [HARNESS] idle.defeat_has_zero_kills_shots_and_full_damage - { "outcome": "defeat", "passed": false, "seed": 14977, "score": 0, "waves_cleared": 0, "wave_reached": 1, "kills": 0, "accuracy": 0.0, "shots_fired": 0, "shots_hit": 0, "max_combo": 0, "time": 9.63333333333339, "damage_taken": 108.0, "dashes_used": 0, "pulses_used": 0, "reloads_completed": 0, "shield_blocks": 0, "boss_
+PASS [HARNESS] idle.retry_after_defeat_is_clean_playing - status=playing hp=100.0 score=0
+HARNESS SUMMARY: 52/52 checks ok
+RENDER CMD: /usr/bin/xvfb-run -a --server-args=-screen 0 1280x720x24 env LIBGL_ALWAYS_SOFTWARE=1 /home/ops/tools/godot48/Godot_v4.8-stable_linux.x86_64 --path /tmp/brine14977_verify_1m0ifxhb/render_candidate --rendering-method gl_compatibility --resolution 1280x720 -- --capture-dir=/tmp/brine14977_verify_1m0ifxhb/shots --scenario=full
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_driver.cpp:244)
+
+AUDIO_LOAD name=shot bytes=7724
+AUDIO_LOAD name=hit bytes=5804
+AUDIO_LOAD name=hurt bytes=16684
+AUDIO_LOAD name=reload bytes=27564
+AUDIO_LOAD name=dash bytes=12844
+AUDIO_LOAD name=pulse bytes=38444
+AUDIO_LOAD name=boss_phase bytes=60844
+AUDIO_LOAD name=victory bytes=86444
+AUDIO_LOAD name=defeat bytes=83244
+BRINEGLASS_READY godot=4.8-stable (official) data_ok=true seed=14977
+STATE title
+CAPTURE 01_title.png 1280x720 err=0 bytes=123190 state=title wave=0 time=0.000 hp=100.0 shots=0 blocks=0 dashes=0 pulses=0
+STATE playing
+RUN_START seed=14977 from=title
+AUDIO_PLAY name=shot
+AUDIO_PLAY name=hit
+AUDIO_PLAY name=reload
+CAPTURE_STAGE first_swell ok=true time=4.52
+CAPTURE 02_first_swell.png 1280x720 err=0 bytes=137640 state=playing wave=1 time=4.517 hp=100.0 shots=7 blocks=0 dashes=0 pulses=0
+CAPTURE_STAGE reload ok=true time=5.32 left=0.72
+CAPTURE 03_reload.png 1280x720 err=0 bytes=134343 state=playing wave=1 time=5.317 hp=100.0 shots=10 blocks=0 dashes=0 pulses=0
+CAPTURE_STAGE aegis_approach ok=true time=5.52 hostile=1
+CAPTURE_STAGE aegis ok=true blocks=1 ward=64.1 active=true
+CAPTURE 04_aegis.png 1280x720 err=0 bytes=144118 state=playing wave=1 time=6.667 hp=100.0 shots=10 blocks=1 dashes=0 pulses=0
+AUDIO_PLAY name=dash
+CAPTURE_STAGE dash ok=true dashes=1 dash_left=0.110 time=6.72
+CAPTURE 05_tidal_dash.png 1280x720 err=0 bytes=144697 state=playing wave=1 time=6.717 hp=100.0 shots=10 blocks=1 dashes=1 pulses=0
+AUDIO_PLAY name=pulse
+CAPTURE_STAGE pulse ok=true pulses=1 time=15.90 wave=2
+CAPTURE 06_sunburst.png 1280x720 err=0 bytes=158899 state=playing wave=2 time=15.900 hp=100.0 shots=29 blocks=1 dashes=1 pulses=1
+CAPTURE_STAGE boss_one ok=true time=81.05 wave=5
+CAPTURE 07_boss_phase_one.png 1280x720 err=0 bytes=153246 state=playing wave=5 time=81.050 hp=100.0 shots=203 blocks=1 dashes=35 pulses=7
+AUDIO_PLAY name=boss_phase
+CAPTURE_STAGE boss_two ok=true time=89.67 phase_banner=0.00
+CAPTURE 08_boss_phase_two.png 1280x720 err=0 bytes=163178 state=playing wave=5 time=89.667 hp=100.0 shots=229 blocks=1 dashes=37 pulses=7
+AUDIO_PLAY name=victory
+RECORD best_score=51540 new_record=false victories=10 defeats=9 path=user://brineglass_record.json
+STATE victory
+RESULT {"accuracy":0.781144781144781,"best_score":51540,"boss_phase_reached":2,"damage_taken":0.0,"dashes_used":55,"hostile_shots_fired":{"bolt":44,"boss":276,"mortar":102},"kills":75,"kills_by_kind":{"bombard":12,"drowner":42,"tidecaller":20,"undertow":1},"max_combo":60,"new_record":false,"outcome":"victory","passed":true,"pulses_used":9,"rank":"S","reloads_completed":45,"score":51540,"seed":14977,"shield_blocks":1,"shots_fired":297,"shots_hit":232,"time":112.916666666662,"wave_reached":5,"waves_cleared":5}
+CAPTURE_STAGE victory ok=true time=112.92 status=victory
+CAPTURE 09_victory.png 1280x720 err=0 bytes=129145 state=victory wave=5 time=112.917 hp=100.0 shots=297 blocks=1 dashes=55 pulses=9
+RESTART from=victory
+STATE playing
+RUN_START seed=14977 from=victory
+CAPTURE_STAGE retry_after_victory ok=true time=2.82
+CAPTURE 10_restart_after_victory.png 1280x720 err=0 bytes=139178 state=playing wave=1 time=2.817 hp=100.0 shots=4 blocks=0 dashes=0 pulses=0
+AUDIO_PLAY name=hurt
+AUDIO_PLAY name=defeat
+RECORD best_score=51540 new_record=false victories=10 defeats=10 path=user://brineglass_record.json
+STATE defeat
+RESULT {"accuracy":1.0,"best_score":51540,"boss_phase_reached":0,"damage_taken":101.0,"dashes_used":0,"hostile_shots_fired":{"bolt":6,"boss":0,"mortar":0},"kills":2,"kills_by_kind":{"bombard":0,"drowner":2,"tidecaller":0,"undertow":0},"max_combo":2,"new_record":false,"outcome":"defeat","passed":false,"pulses_used":0,"rank":"D","reloads_completed":0,"score":200,"seed":14977,"shield_blocks":0,"shots_fired":4,"shots_hit":4,"time":11.1000000000001,"wave_reached":1,"waves_cleared":0}
+CAPTURE_STAGE idle_defeat status=defeat time=11.10 hp=0.0
+CAPTURE 11_failure.png 1280x720 err=0 bytes=114504 state=defeat wave=1 time=11.100 hp=0.0 shots=4 blocks=0 dashes=0 pulses=0
+RESTART from=defeat
+STATE playing
+RUN_START seed=14977 from=defeat
+CAPTURE_STAGE retry_after_failure ok=true time=2.82
+CAPTURE 12_restart_after_failure.png 1280x720 err=0 bytes=138695 state=playing wave=1 time=2.817 hp=100.0 shots=4 blocks=0 dashes=0 pulses=0
+CAPTURE_DONE shots=12
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+
+PASS [RENDER] real game exits 0 under Xvfb + llvmpipe - exit=0
+PASS [RENDER] no GDScript parse/runtime/polygon errors in real run - bad markers: []
+PASS [RENDER] twelve CAPTURE lines: 1280x720, err=0, expected states - captured=12 names=['01_title.png', '02_first_swell.png', '03_reload.png']
+PASS [RENDER] twelve real PNG files: 1280x720, >60 KB each - all sized
+PASS [RENDER] captured frames are distinct (>=11 unique SHA-256) - distinct=12 of 12
+PASS [RENDER] all capture stages reached ok=true (including forced Aegis block and dash) - ok_stages=['aegis', 'aegis_approach', 'boss_one', 'boss_two', 'dash', 'first_swell', 'pulse', 'reload', 'retry_after_failure', 'retry_after_victory', 'victory']
+PASS [RENDER] feature frames carry live evidence: Aegis block, dash, Sunburst, boss wave - aegis=1 dash=1 pulse=1
+PASS [RENDER] state path title -> victory -> restart -> defeat -> restart in raw log - [1679, 1828, 3473, 4190, 4225, 4596, 5276, 5310]
+PASS [RENDER] CAPTURE_DONE shots=12
+PASS [RENDER] all 9 original WAVs loaded and actual play() reached for every cue - loaded=9 played=9 missing_play=[]
+PASS [RENDER] two structured settlement RESULT lines (victory then defeat) - found=2 outcomes=['victory', 'defeat']
+PASS [RENDER] victory RESULT: five tides, both boss phases, all systems exercised, coherent settlement - {"passed": true, "score": 51540, "time": 112.916666666662, "kills": 75, "accuracy": 0.781144781144781, "max_combo": 60, "waves_cleared": 5, "boss_phase_reached": 2, "dashes_used": 55, "reloads_completed": 45, "pulses_used": 9, "shield_blocks": 1, "best_score": 51540, "rank": "S"}
+PASS [RENDER] idle defeat RESULT: no waves cleared, full lethal damage, best record unchanged - {"passed": false, "score": 200, "time": 11.1000000000001, "kills": 2, "damage_taken": 101.0, "waves_cleared": 0, "best_score": 51540, "rank": "D", "outcome": "defeat"}
+RENDER SUMMARY: captures=12 pngs=12 audio_loaded=9 audio_played=9
+
+VERIFY SUMMARY: 98/98 checks passed | groups={"STATIC": {"ok": 32, "total": 32}, "HARNESS": {"ok": 53, "total": 53}, "RENDER": {"ok": 13, "total": 13}} | render_skipped=False | verdict=ACCEPT

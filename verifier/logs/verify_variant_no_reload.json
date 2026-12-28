@@ -1,0 +1,537 @@
+{
+ "verifier": "brineglass-14977-verifier/1",
+ "candidate": "/home/ops/b2_20261228_pm/14977/variants/no_reload",
+ "godot": "4.8.stable.official.6b1d9928d",
+ "started": "2026-12-28T13:43:49",
+ "generated_at": "2026-12-28T13:44:00",
+ "passed": false,
+ "ok": 76,
+ "total": 84,
+ "groups": {
+  "STATIC": {
+   "ok": 31,
+   "total": 31
+  },
+  "HARNESS": {
+   "ok": 45,
+   "total": 53
+  }
+ },
+ "render_skipped": true,
+ "failed": [
+  "reload.gate_and_duration",
+  "reload.locks_fire_one_second",
+  "reload.completes_to_eight",
+  "pilot.full_run_victory_five_tides",
+  "pilot.exercises_three_shot_families_both_phases",
+  "pilot.uses_reload_sunburst_dash_aegis",
+  "pilot.accuracy_and_combo_coherent",
+  "pilot.wave_clear_events_reload_done_and_victory"
+ ],
+ "checks": [
+  {
+   "group": "STATIC",
+   "id": "file:project.godot",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/project.godot"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:main.tscn",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/main.tscn"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:scripts/main.gd",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/scripts/main.gd"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:scripts/brine_core.gd",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/scripts/brine_core.gd"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:scripts/autopilot.gd",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/scripts/autopilot.gd"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:data/tuning.json",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/data/tuning.json"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:data/waves.json",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/data/waves.json"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/shot.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/audio/shot.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/hit.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/audio/hit.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/hurt.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/audio/hurt.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/reload.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/audio/reload.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/dash.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/audio/dash.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/pulse.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/audio/pulse.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/boss_phase.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/audio/boss_phase.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/victory.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/audio/victory.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "file:audio/defeat.wav",
+   "ok": true,
+   "detail": "/home/ops/b2_20261228_pm/14977/variants/no_reload/audio/defeat.wav"
+  },
+  {
+   "group": "STATIC",
+   "id": "project.godot: v5, main scene, 1280x720, GL Compatibility, identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:data/tuning.json",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:data/waves.json",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/boss_phase.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/dash.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/defeat.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/hit.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/hurt.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/pulse.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/reload.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/shot.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "sha256:audio/victory.wav",
+   "ok": true,
+   "detail": "canonical authored asset"
+  },
+  {
+   "group": "STATIC",
+   "id": "wave oracle re-derived: names, counts, order, boss anchor",
+   "ok": true,
+   "detail": "5 named waves, 60 regular spawns + Matriarch, chronological, exact kinds"
+  },
+  {
+   "group": "STATIC",
+   "id": "balance oracle re-derived from independent constants",
+   "ok": true,
+   "detail": "player x31, four enemy tables, scoring/timing exact; regular HP 2264, clip 144; phase 2 faster/larger ring"
+  },
+  {
+   "group": "STATIC",
+   "id": "original audio headers/durations/non-silence",
+   "ok": true,
+   "detail": "9 original WAVs: 32kHz mono PCM16, exact durations, non-silent (shot 0.12s/26868peak, hit 0.09s/26868peak, hurt 0.26s/26868peak ...)"
+  },
+  {
+   "group": "HARNESS",
+   "id": "godot headless exits 0 and writes structured report",
+   "ok": true,
+   "detail": "exit=0 out_exists=True"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.core_file_loads",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.public_methods",
+   "ok": true,
+   "detail": "missing: "
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.data_loaded",
+   "ok": true,
+   "detail": "data_ok=true"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.start_run_state",
+   "ok": true,
+   "detail": "started=true status=playing"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.result_contract_fields",
+   "ok": true,
+   "detail": "keys=20"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.oracle_balance_table",
+   "ok": true,
+   "detail": "independent tuning mismatches: "
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.oracle_wave_schedule",
+   "ok": true,
+   "detail": "5 waves, 60 regular spawns + 1 Matriarch, chronological"
+  },
+  {
+   "group": "HARNESS",
+   "id": "move.cardinal_speed_235",
+   "ok": true,
+   "detail": "pos=(757.5006, 390.0)"
+  },
+  {
+   "group": "HARNESS",
+   "id": "move.diagonal_normalised",
+   "ok": true,
+   "detail": "moved=117.501"
+  },
+  {
+   "group": "HARNESS",
+   "id": "move.arena_clamp_by_radius",
+   "ok": true,
+   "detail": "(1201.0, 121.0)"
+  },
+  {
+   "group": "HARNESS",
+   "id": "move.aim_normalised",
+   "ok": true,
+   "detail": "(0.6, 0.8)"
+  },
+  {
+   "group": "HARNESS",
+   "id": "fire.first_shot_state",
+   "ok": true,
+   "detail": "shots=1 ammo=7 fired=1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "fire.first_shot_fields",
+   "ok": true,
+   "detail": "{ \"pos\": (677.0, 390.0), \"prev\": (662.0, 390.0), \"vel\": (900.0, 0.0), \"life\": 1.13333333333333, \"damage\": 18.0, \"dead\": false }"
+  },
+  {
+   "group": "HARNESS",
+   "id": "fire.magazine_empties_at_8",
+   "ok": true,
+   "detail": "fired=8 ammo=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "fire.empty_click_no_shot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "HARNESS",
+   "id": "reload.gate_and_duration",
+   "ok": false,
+   "detail": "left=0.000"
+  },
+  {
+   "group": "HARNESS",
+   "id": "reload.locks_fire_one_second",
+   "ok": false,
+   "detail": "left=0.000 fired=8"
+  },
+  {
+   "group": "HARNESS",
+   "id": "reload.completes_to_eight",
+   "ok": false,
+   "detail": "ammo=0 done=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "reload.full_magazine_refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "HARNESS",
+   "id": "dash.start_cooldown_160ms",
+   "ok": true,
+   "detail": "cd=1.150 left=0.160"
+  },
+  {
+   "group": "HARNESS",
+   "id": "dash.stored_direction_800_no_fire",
+   "ok": true,
+   "detail": "(640.0, 510.0001)"
+  },
+  {
+   "group": "HARNESS",
+   "id": "dash.repeat_refused_in_cooldown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "HARNESS",
+   "id": "dash.cooldown_ready_again",
+   "ok": true,
+   "detail": "ticks=60"
+  },
+  {
+   "group": "HARNESS",
+   "id": "dash.i_frames_pass_without_deleting_bolt",
+   "ok": true,
+   "detail": "hp=100.00 inv=0.073 n=1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "dash.bolt_hits_after_iframes_9dmg",
+   "ok": true,
+   "detail": "guard=2 hp=91.00"
+  },
+  {
+   "group": "HARNESS",
+   "id": "shield.raise_drain_suppresses_fire",
+   "ok": true,
+   "detail": "ward=95.67 ammo=8"
+  },
+  {
+   "group": "HARNESS",
+   "id": "shield.release_clears_flag",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "HARNESS",
+   "id": "shield.blocks_frontal_bolt_costs_6_ward",
+   "ok": true,
+   "detail": "blocks=1 hp=100.0 ward=88.80"
+  },
+  {
+   "group": "HARNESS",
+   "id": "shield.rear_bolt_bypasses",
+   "ok": true,
+   "detail": "blocks=0 hp=90.00"
+  },
+  {
+   "group": "HARNESS",
+   "id": "shield.empty_ward_breaks_and_locks",
+   "ok": true,
+   "detail": "active=false lock=true ward=0.000"
+  },
+  {
+   "group": "HARNESS",
+   "id": "shield.regenerates_after_release_delay",
+   "ok": true,
+   "detail": "ward=21.30"
+  },
+  {
+   "group": "HARNESS",
+   "id": "shield.ward_regen_rate_18ps",
+   "ok": true,
+   "detail": "ward=59.000"
+  },
+  {
+   "group": "HARNESS",
+   "id": "waves.queue_and_telegraph",
+   "ok": true,
+   "detail": "(633.7724, 146.0)"
+  },
+  {
+   "group": "HARNESS",
+   "id": "waves.spawn_guard_0_70_active_later",
+   "ok": true,
+   "detail": "n=1 spawn_t=0.533"
+  },
+  {
+   "group": "HARNESS",
+   "id": "ai.drowner_chases_warden",
+   "ok": true,
+   "detail": "d0=244.1 d1=196.7"
+  },
+  {
+   "group": "HARNESS",
+   "id": "ai.tidecaller_spawns_in_first_tide",
+   "ok": true,
+   "detail": "ticks=249"
+  },
+  {
+   "group": "HARNESS",
+   "id": "ai.tidecaller_bolt_300ps_10dmg",
+   "ok": true,
+   "detail": "{ \"pos\": (1047.979, 422.1945), \"prev\": (1052.963, 422.5879), \"vel\": (-299.0703, -23.60033), \"radius\": 5.0, \"damage\": 10.0, \"kind\": \"bolt\", \"life\": 4.38333333333333, \"dead\": false }"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combo.tiers_5_kills_each_cap_x5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "HARNESS",
+   "id": "combo.expires_after_window",
+   "ok": true,
+   "detail": "combo=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pulse.below_100_refused",
+   "ok": true,
+   "detail": "charge=47.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pulse.area_kill_scores_100_charge_gain_14",
+   "ok": true,
+   "detail": "did=true charge=14.0 kills=1 score=100 combo=1 enemies=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pulse.clears_near_bullets_not_far",
+   "ok": true,
+   "detail": "left=1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pulse.second_cast_refused_from_14_charge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.full_run_victory_five_tides",
+   "ok": false,
+   "detail": "status=playing time=260.00 kills=3 guard=15600"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.exercises_three_shot_families_both_phases",
+   "ok": false,
+   "detail": "hsf={ \"bolt\": 452, \"mortar\": 0, \"boss\": 0 } volleys=0/0 phase_events=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.uses_reload_sunburst_dash_aegis",
+   "ok": false,
+   "detail": "reload=0 pulse=0 dash=160 blocks=3 shots=6/8"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.accuracy_and_combo_coherent",
+   "ok": false,
+   "detail": "accuracy=0.7500 combo=3 kills=3"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.wave_clear_events_reload_done_and_victory",
+   "ok": false,
+   "detail": "wave_clear=0 victory=0 reload_done=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.retry_after_victory_resets_every_run_stat",
+   "ok": true,
+   "detail": "status=playing hp=100.0 score=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "idle.no_input_run_is_defeated",
+   "ok": true,
+   "detail": "status=defeat hp=0.0 t=9.63"
+  },
+  {
+   "group": "HARNESS",
+   "id": "idle.defeat_has_zero_kills_shots_and_full_damage",
+   "ok": true,
+   "detail": "{ \"outcome\": \"defeat\", \"passed\": false, \"seed\": 14977, \"score\": 0, \"waves_cleared\": 0, \"wave_reached\": 1, \"kills\": 0, \"accuracy\": 0.0, \"shots_fired\": 0, \"shots_hit\": 0, \"max_combo\": 0, \"time\": 9.63333333333339, \"damage_taken\": 108.0, \"dashes_used\": 0, \"pulses_used\": 0, \"reloads_completed\": 0, \"shield_blocks\": 0, \"boss_phase_reached\": 0, \"kills_by_kind\": { \"drowner\": 0, \"tidecaller\": 0, \"bombard\": "
+  },
+  {
+   "group": "HARNESS",
+   "id": "idle.retry_after_defeat_is_clean_playing",
+   "ok": true,
+   "detail": "status=playing hp=100.0 score=0"
+  }
+ ]
+}
